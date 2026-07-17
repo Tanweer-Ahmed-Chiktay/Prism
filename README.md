@@ -93,9 +93,3 @@ src/
 └── hooks/
     └── useSpring.ts      # Euler-integrator spring physics
 ```
-
----
-
-## License
-
-MIT
