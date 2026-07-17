@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts loaded via next/font/google in layout.tsx — no @import needed */
+
+/* ── Light theme (default) ── */
+:root,
+:root[data-theme="prism-light"] {
+  --color-bg-base: #f5f6fa;
+  --color-bg-surface: #ffffff;
+  --color-bg-elevated: #f0f1f7;
+  --color-bg-overlay: #e8eaf2;
+  --color-border-subtle: rgba(0, 0, 0, 0.07);
+  --color-border-default: rgba(0, 0, 0, 0.12);
+  --color-border-strong: rgba(0, 0, 0, 0.22);
+  --color-text-primary: #111827;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6b7280;
+  --color-text-inverted: #ffffff;
+  --color-accent-from: #7c3aed;
+  --color-accent-to: #0891b2;
+  --color-accent-mid: #4f46e5;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+  --color-info: #2563eb;
+  --font-family-base: var(--font-inter), system-ui, sans-serif;
+  --font-family-mono: var(--font-mono), 'Menlo', 'Consolas', monospace;
+  --font-size-base: 14px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-float: 0 20px 60px rgba(0,0,0,0.15), 0 8px 24px rgba(0,0,0,0.1);
+  /* glass panel adapts to light */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(0, 0, 0, 0.1);
+}
+
+/* ── Dark theme ── */
+:root[data-theme="prism-dark"] {
+  --color-bg-base: #07080f;
+  --color-bg-surface: #0e0f1a;
+  --color-bg-elevated: #161824;
+  --color-bg-overlay: #1e2030;
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-default: rgba(255, 255, 255, 0.10);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+  --color-text-primary: #e6e8f0;
+  --color-text-secondary: #b0b4cc;
+  --color-text-muted: #6b7280;
+  --color-text-inverted: #07080f;
+  --color-accent-from: #8b5cf6;
+  --color-accent-to: #06b6d4;
+  --color-accent-mid: #6366f1;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+  --font-family-base: var(--font-inter), system-ui, sans-serif;
+  --font-family-mono: var(--font-mono), 'Menlo', 'Consolas', monospace;
+  --font-size-base: 14px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 0 0 0.5px rgba(255,255,255,0.04) inset;
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.3), 0 0 0 0.5px rgba(255,255,255,0.06) inset;
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.4), 0 0 0 0.5px rgba(255,255,255,0.08) inset;
+  --shadow-float: 0 20px 60px rgba(0,0,0,0.6), 0 8px 24px rgba(0,0,0,0.4), 0 0 0 0.5px rgba(255,255,255,0.1) inset;
+  --glass-bg: rgba(14, 15, 26, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.10);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 3px; }
+
+.text-chromatic {
+  position: relative;
+  display: inline-block;
+}
+.text-chromatic::before,
+.text-chromatic::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.text-chromatic::before {
+  color: rgba(220, 0, 60, 0.7);
+  mix-blend-mode: multiply;
+  transform: translate(-2px, 0);
+}
+.text-chromatic::after {
+  color: rgba(0, 180, 220, 0.7);
+  mix-blend-mode: multiply;
+  transform: translate(2px, 0);
+}
+[data-theme="prism-dark"] .text-chromatic::before {
+  mix-blend-mode: screen;
+}
+[data-theme="prism-dark"] .text-chromatic::after {
+  mix-blend-mode: screen;
+}
+
+.glass-panel {
+  background: var(--glass-bg, rgba(255,255,255,0.75));
+  border: 1px solid var(--glass-border, rgba(0,0,0,0.1));
+  box-shadow: var(--shadow-lg);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent-from), var(--color-accent-to));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Sidebar inputs */
+input[type="text"], input[type="url"] {
+  color: var(--color-text-primary);
+}
+input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.site-nav {
+  background: rgba(245, 246, 250, 0.88);
+}
+[data-theme="prism-dark"] .site-nav {
+  background: rgba(7, 8, 15, 0.88);
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
